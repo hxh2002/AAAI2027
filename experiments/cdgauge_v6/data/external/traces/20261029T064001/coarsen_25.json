@@ -1,0 +1,142 @@
+{
+  "checkpoint_sha256": "5c309ae07fa94b93155b22f9bf1acca5db17837904e3467bbec07197df53ea29",
+  "claim_boundary": "no author-released checkpoint exists, so this audits our reproduction of the official script; determinant signs are not interval certificates; a positive sign in this sample says nothing about global injectivity, and coarsen>1 is an intervention, not the released configuration",
+  "coarsen": 25,
+  "counts": {
+    "negative_steps": 4,
+    "state_count": 2,
+    "states_with_negative_step": 2
+  },
+  "evidence_level": "descriptive float arithmetic on a self-trained checkpoint",
+  "negative_witnesses": [
+    {
+      "evidence_level": "numerical_candidate_with_saved_jacobian",
+      "jacobian_file": "witness_state_000_step_049_jacobian.npy",
+      "logabsdet": -1493.083720061239,
+      "state_file": "witness_state_000_step_049.npy",
+      "state_index": 0,
+      "step": 49
+    },
+    {
+      "evidence_level": "numerical_candidate_with_saved_jacobian",
+      "jacobian_file": "witness_state_001_step_099_jacobian.npy",
+      "logabsdet": -3566.9460259145267,
+      "state_file": "witness_state_001_step_099.npy",
+      "state_index": 1,
+      "step": 99
+    },
+    {
+      "evidence_level": "numerical_candidate_with_saved_jacobian",
+      "jacobian_file": "witness_state_001_step_049_jacobian.npy",
+      "logabsdet": -1969.3553515869887,
+      "state_file": "witness_state_001_step_049.npy",
+      "state_index": 1,
+      "step": 49
+    },
+    {
+      "evidence_level": "numerical_candidate_with_saved_jacobian",
+      "jacobian_file": "witness_state_001_step_024_jacobian.npy",
+      "logabsdet": -969.6409375863532,
+      "state_file": "witness_state_001_step_024.npy",
+      "state_index": 1,
+      "step": 24
+    }
+  ],
+  "released_configuration": false,
+  "rows": [
+    {
+      "first_step": {
+        "logabsdet": -3419.2723567380626,
+        "sign": 1,
+        "step": 99
+      },
+      "initial_state_sha256": "b25945d89fa5021851a318b740d41453e40d1a83af0deb9e0219584a7214d14c",
+      "last_step": {
+        "logabsdet": -1076.7355600766919,
+        "sign": 1,
+        "step": 24
+      },
+      "logabsdet_min_step": -3419.2723567380626,
+      "negative_steps": 1,
+      "noise_sha256": "8d33f32b1ac97319fc090d1102aab13f082d96c902d0696a7c4220ce63cdc41f",
+      "order_parameter_min": 0.062363255731132,
+      "seed": 20261028,
+      "state_index": 0,
+      "step_rows": [
+        {
+          "logabsdet": -3419.2723567380626,
+          "sign": 1,
+          "step": 99
+        },
+        {
+          "logabsdet": -291.21862445085077,
+          "sign": 1,
+          "step": 74
+        },
+        {
+          "logabsdet": -1493.083720061239,
+          "sign": -1,
+          "step": 49
+        },
+        {
+          "logabsdet": -1076.7355600766919,
+          "sign": 1,
+          "step": 24
+        }
+      ],
+      "steps": 4,
+      "terminal_logabsdet": -6280.310261326845,
+      "terminal_sign": -1
+    },
+    {
+      "first_step": {
+        "logabsdet": -3566.9460259145267,
+        "sign": -1,
+        "step": 99
+      },
+      "initial_state_sha256": "1d959638b4ddd5c6c57df6178a0b2d264c1eef5b2feb1c0e2b7e4ab79a3cc360",
+      "last_step": {
+        "logabsdet": -969.6409375863532,
+        "sign": -1,
+        "step": 24
+      },
+      "logabsdet_min_step": -3566.9460259145267,
+      "negative_steps": 3,
+      "noise_sha256": "dc8de00d435626e2bae084bea80df571c1df583706be761e84e4d475ad169bc1",
+      "order_parameter_min": 0.06702018737139867,
+      "seed": 20262028,
+      "state_index": 1,
+      "step_rows": [
+        {
+          "logabsdet": -3566.9460259145267,
+          "sign": -1,
+          "step": 99
+        },
+        {
+          "logabsdet": -335.3828941519339,
+          "sign": 1,
+          "step": 74
+        },
+        {
+          "logabsdet": -1969.3553515869887,
+          "sign": -1,
+          "step": 49
+        },
+        {
+          "logabsdet": -969.6409375863532,
+          "sign": -1,
+          "step": 24
+        }
+      ],
+      "steps": 4,
+      "terminal_logabsdet": -6841.3252092398025,
+      "terminal_sign": -1
+    }
+  ],
+  "states": 2,
+  "status": "completed",
+  "steps_per_state": 4,
+  "task_dir": "cdgauge_v5/runs_external/20261029T064001Z-f6160b0f6de3/tasks/coarsen_25",
+  "task_key": "coarsen_25",
+  "wall_time_seconds": 73.32889318466187
+}

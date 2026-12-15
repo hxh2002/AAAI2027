@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "Please cite the AAAI paper when discussing the results. For reproducibility, also identify the software release you used."
+type: software
+title: "CD-GAUGE Research Software"
+authors:
+  - family-names: "Huang"
+    given-names: "Xinheng"
+    email: "xinheng.huang@cityu-dg.edu.cn"
+  - family-names: "Tian"
+    given-names: "Xiaoyang"
+  - family-names: "Wu"
+    given-names: "Xinyue"
+  - family-names: "Hu"
+    given-names: "Haoxuan"
+  - family-names: "Liu"
+    given-names: "Hanyu"
+  - family-names: "Li"
+    given-names: "Shangze"
+version: "1.0.0"
+date-released: 2026-12-15
+repository-code: "https://github.com/hxh2002/cd-gauge"
+url: "https://github.com/hxh2002/cd-gauge/releases/tag/v1.0.0"
+license: MIT
+abstract: >-
+  Original research software for certifying collisions and Euler step
+  thresholds, evaluating paired image generations and reproducing the
+  figures. The software license excludes papers, data, model weights
+  and third-party materials.
+preferred-citation:
+  type: conference-paper
+  title: "CD-GAUGE: When a Dynamical Generator Is Not a Flow"
+  authors:
+    - family-names: "Huang"
+      given-names: "Xinheng"
+    - family-names: "Tian"
+      given-names: "Xiaoyang"
+    - family-names: "Wu"
+      given-names: "Xinyue"
+    - family-names: "Hu"
+      given-names: "Haoxuan"
+    - family-names: "Liu"
+      given-names: "Hanyu"
+    - family-names: "Li"
+      given-names: "Shangze"
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027
+  url: "https://github.com/hxh2002/cd-gauge/blob/v1.0.0/CameraReady/Huang.pdf"

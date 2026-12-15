@@ -1,0 +1,9 @@
+1024 shared 5+3 dets (display only) -0.0015578709103703022 1.2639098676539233 min singular > 0.02 at 1/10
+1024 01000000 band [.099,.101] r 0.21 gap > 0.024
+1024 locking: projected residual < 1e-6, .037 < min singular, max < .895 at center.
+All h in [.099,.101] trap radius .003, reverse orientation and contract on quotient by < .93.
+2048 shared 5+3 dets (display only) 1.5290263337749102 -0.007717426068086297 min singular > 0.02 at 1/10
+2048 00000011 band [.099,.101] r 0.17 gap > 0.01
+4096 shared 5+3 dets (display only) -0.01626120666153514 1.306216687372732 min singular > 0.02 at 1/10
+4096 01110011 band [.099,.101] r 0.22 gap > 0.021
+PASS

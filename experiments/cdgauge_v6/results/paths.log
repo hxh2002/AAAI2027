@@ -1,0 +1,18 @@
+extra negative inverse chart 478 squared residual < 309 * 10^-14
+extra negative inverse chart 1975 squared residual < 15436 * 10^-14
+width 1024 archives 3000 negative at each step [317, 1089, 1656, 2052, 2395, 2639, 2779, 2884, 2941, 2972]
+hit counts (0 to 10) [2, 2, 22, 31, 92, 188, 468, 752, 867, 491, 85]
+hit by step [317, 1223, 2078, 2586, 2830, 2930, 2974, 2988, 2996, 2998]
+negative steps 21724 odd parity 1464 any 2998 with extra 3000
+by seed (any) [999, 999, 1000]
+width 2048 archives 3000 negative at each step [185, 703, 921, 750, 495, 319, 167, 95, 59, 31]
+hit counts (0 to 10) [761, 1252, 690, 185, 56, 31, 18, 6, 0, 1, 0]
+hit by step [185, 806, 1451, 1858, 2071, 2171, 2203, 2223, 2237, 2239]
+negative steps 3725 odd parity 1475 any 2239 with extra 2239
+by seed (any) [741, 750, 748]
+width 4096 archives 3000 negative at each step [163, 857, 1286, 1281, 1055, 810, 629, 514, 419, 359]
+hit counts (0 to 10) [217, 885, 875, 399, 205, 121, 120, 77, 58, 37, 6]
+hit by step [163, 912, 1674, 2209, 2496, 2638, 2713, 2753, 2773, 2783]
+negative steps 7373 odd parity 1519 any 2783 with extra 2783
+by seed (any) [931, 917, 935]
+PASS. Real Euler paths for independent per-step |h-0.1| <= 2e-9.

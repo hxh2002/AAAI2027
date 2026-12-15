@@ -1,0 +1,49 @@
+{
+  "claim_boundary": "counts describe the saved finite samples only; per-direction sign statistics are not pooled into a prevalence estimate",
+  "dtype": "float64",
+  "evidence_level": "descriptive float arithmetic, not certificates",
+  "model": "otflow",
+  "num_steps": 18,
+  "per_source": [
+    {
+      "condition_max": 1599.152136075837,
+      "counts": {
+        "negative": 0,
+        "positive": 512,
+        "zero": 0
+      },
+      "direction": "forward",
+      "logabsdet_min": 7.540713472289461,
+      "negative_witnesses_found": 0,
+      "parity_error": 1.9095836023552692e-14,
+      "source": "miniboone_test_forward",
+      "states": 512,
+      "status": "completed",
+      "wall_time_seconds": 43.39034986495972
+    },
+    {
+      "condition_max": 2560.562733947886,
+      "counts": {
+        "negative": 0,
+        "positive": 512,
+        "zero": 0
+      },
+      "direction": "inverse",
+      "logabsdet_min": -72.12503081006162,
+      "negative_witnesses_found": 0,
+      "parity_error": 5.329070518200751e-15,
+      "source": "latent_inverse",
+      "states": 512,
+      "status": "completed",
+      "wall_time_seconds": 43.12657332420349
+    }
+  ],
+  "status": "completed",
+  "stepper": "rk4",
+  "totals": {
+    "negative": 0,
+    "positive": 1024,
+    "states": 1024,
+    "zero": 0
+  }
+}

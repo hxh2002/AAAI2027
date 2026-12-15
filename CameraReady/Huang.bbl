@@ -1,0 +1,242 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Arnold(1992)}]{arnold1992}
+Arnold, V.~I. 1992.
+\newblock \emph{Ordinary Differential Equations}.
+\newblock Springer.
+
+\bibitem[{Bareiss(1968)}]{bareiss}
+Bareiss, E.~H. 1968.
+\newblock Sylvester's Identity and Multistep Integer-Preserving {Gaussian}
+  Elimination.
+\newblock \emph{Mathematics of Computation}, 22(103): 565--578.
+
+\bibitem[{Behrmann et~al.(2019)Behrmann, Grathwohl, Chen, Duvenaud, and
+  Jacobsen}]{behrmann2019}
+Behrmann, J.; Grathwohl, W.; Chen, R. T.~Q.; Duvenaud, D.; and Jacobsen, J.-H.
+  2019.
+\newblock Invertible Residual Networks.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97, 573--582. PMLR.
+
+\bibitem[{{\v C}erin(1982)}]{cerin1982}
+{\v C}erin, Z. 1982.
+\newblock {$\mathcal{C}_p$}-$E$-Movable and {$\mathcal{C}$}-$E$-Calm Compacta
+  and Their Images.
+\newblock \emph{Compositio Mathematica}, 45(1): 115--141.
+
+\bibitem[{Chen et~al.(2018)Chen, Rubanova, Bettencourt, and
+  Duvenaud}]{chen2018}
+Chen, R. T.~Q.; Rubanova, Y.; Bettencourt, J.; and Duvenaud, D. 2018.
+\newblock Neural Ordinary Differential Equations.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~31.
+
+\bibitem[{Chong and Forsyth(2020)}]{chong2020}
+Chong, M.~J.; and Forsyth, D. 2020.
+\newblock Effectively Unbiased {FID} and Inception Score and Where to Find
+  Them.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, 6070--6079.
+
+\bibitem[{Clopper and Pearson(1934)}]{clopper}
+Clopper, C.~J.; and Pearson, E.~S. 1934.
+\newblock The Use of Confidence or Fiducial Limits Illustrated in the Case of
+  the Binomial.
+\newblock \emph{Biometrika}, 26(4): 404--413.
+
+\bibitem[{Cui et~al.(2023)Cui, Bertalan, Pappas, Morari, Kevrekidis, and
+  Fazlyab}]{cui2023}
+Cui, T.; Bertalan, T.; Pappas, G.~J.; Morari, M.; Kevrekidis, Y.; and Fazlyab,
+  M. 2023.
+\newblock Certified Invertibility in Neural Networks via Mixed-Integer
+  Programming.
+\newblock In \emph{Proceedings of the 5th Annual Learning for Dynamics and
+  Control Conference}, volume 211, 483--496. PMLR.
+
+\bibitem[{Deimling(1985)}]{degree}
+Deimling, K. 1985.
+\newblock \emph{Nonlinear Functional Analysis}.
+\newblock Berlin: Springer.
+
+\bibitem[{Dormand and Prince(1980)}]{dopri}
+Dormand, J.~R.; and Prince, P.~J. 1980.
+\newblock A Family of Embedded {Runge-Kutta} Formulae.
+\newblock \emph{Journal of Computational and Applied Mathematics}, 6(1):
+  19--26.
+
+\bibitem[{Dupont, Doucet, and Teh(2019)}]{dupont2019}
+Dupont, E.; Doucet, A.; and Teh, Y.~W. 2019.
+\newblock Augmented Neural {ODEs}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~32.
+
+\bibitem[{Geoghegan(1979)}]{geo1979}
+Geoghegan, R. 1979.
+\newblock Open Problems in Infinite-Dimensional Topology: 1979 Version.
+\newblock \emph{Topology Proceedings}, 4: 287--338.
+\newblock See p. 293.
+
+\bibitem[{Haber et~al.(2026)Haber, Gal, Eliasof, and Horesh}]{haber2026}
+Haber, E.; Gal, E.; Eliasof, M.; and Horesh, L. 2026.
+\newblock Designing Nature Processing Units: Physical Computing Devices.
+\newblock ArXiv:2611.36432.
+
+\bibitem[{Hairer, Lubich, and Wanner(2006)}]{hairer2006}
+Hairer, E.; Lubich, C.; and Wanner, G. 2006.
+\newblock \emph{Geometric Numerical Integration: Structure-Preserving
+  Algorithms for Ordinary Differential Equations}.
+\newblock Springer, second edition.
+
+\bibitem[{Johansson(2017)}]{johansson2017}
+Johansson, F. 2017.
+\newblock Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval
+  Arithmetic.
+\newblock \emph{IEEE Transactions on Computers}, 66(8): 1281--1292.
+
+\bibitem[{Krizhevsky(2009)}]{krizhevsky2009}
+Krizhevsky, A. 2009.
+\newblock Learning Multiple Layers of Features from Tiny Images.
+\newblock Technical report, University of Toronto.
+
+\bibitem[{Kynk{\"a}{\"a}nniemi et~al.(2019)Kynk{\"a}{\"a}nniemi, Karras, Laine,
+  Lehtinen, and Aila}]{kynkaanniemi2019}
+Kynk{\"a}{\"a}nniemi, T.; Karras, T.; Laine, S.; Lehtinen, J.; and Aila, T.
+  2019.
+\newblock Improved Precision and Recall Metric for Assessing Generative Models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~32.
+
+\bibitem[{Milnor(1997)}]{milnor1965}
+Milnor, J.~W. 1997.
+\newblock \emph{Topology from the Differentiable Viewpoint}.
+\newblock Princeton University Press.
+
+\bibitem[{Mityagin(2020)}]{mityagin}
+Mityagin, B.~S. 2020.
+\newblock The Zero Set of a Real Analytic Function.
+\newblock \emph{Mathematical Notes}, 107(3): 529--530.
+
+\bibitem[{Miyato et~al.(2025)Miyato, L\"owe, Geiger, and Welling}]{miyato2025}
+Miyato, T.; L\"owe, S.; Geiger, A.; and Welling, M. 2025.
+\newblock Artificial Kuramoto Oscillatory Neurons.
+\newblock In \emph{International Conference on Learning Representations}.
+\newblock ArXiv:2410.13821.
+
+\bibitem[{Moore, Kearfott, and Cloud(2009)}]{moore2009}
+Moore, R.~E.; Kearfott, R.~B.; and Cloud, M.~J. 2009.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock SIAM.
+
+\bibitem[{Ott et~al.(2021)Ott, Katiyar, Hennig, and Tiemann}]{ott2021}
+Ott, K.; Katiyar, P.; Hennig, P.; and Tiemann, M. 2021.
+\newblock {ResNet} After All? Neural {ODEs} and Their Numerical Solution.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Palis(1974)}]{palis1974}
+Palis, J. 1974.
+\newblock Vector Fields Generate Few Diffeomorphisms.
+\newblock \emph{Bulletin of the American Mathematical Society}, 80(3):
+  503--505.
+
+\bibitem[{Parmar, Zhang, and Zhu(2022)}]{parmar2022}
+Parmar, G.; Zhang, R.; and Zhu, J.-Y. 2022.
+\newblock On Aliased Resizing and Surprising Subtleties in {GAN} Evaluation.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}.
+
+\bibitem[{Rump(2010)}]{rump2010}
+Rump, S.~M. 2010.
+\newblock Verification Methods: Rigorous Results Using Floating-Point
+  Arithmetic.
+\newblock \emph{Acta Numerica}, 19: 287--449.
+
+\bibitem[{Song et~al.(2025)Song, Keller, Brodjian, Miyato, Yue, Perona, and
+  Welling}]{song2025}
+Song, Y.; Keller, T.~A.; Brodjian, S.; Miyato, T.; Yue, Y.; Perona, P.; and
+  Welling, M. 2025.
+\newblock Kuramoto Orientation Diffusion Models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~38.
+\newblock ArXiv:2509.15328.
+
+\bibitem[{Theis, van~den Oord, and Bethge(2016)}]{theis2016}
+Theis, L.; van~den Oord, A.; and Bethge, M. 2016.
+\newblock A Note on the Evaluation of Generative Models.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{{Unconventional AI}(2026{\natexlab{a}})}]{un4d}
+{Unconventional AI}. 2026{\natexlab{a}}.
+\newblock {4D} Computing: Beyond the Flatland of Conventional Computing.
+\newblock
+  \url{https://unconventional.ws/blog/4d-computing-beyond-the-flatland-of-conventional-computing/}.
+\newblock December 10. Accessed 2026-12-12.
+
+\bibitem[{{Unconventional AI}(2026{\natexlab{b}})}]{un0blog}
+{Unconventional AI}. 2026{\natexlab{b}}.
+\newblock Introducing {Un-0}: Generating Images with Coupled Oscillators.
+\newblock Model release blog,
+  \url{https://unconventional.ws/blog/introducing-un-0-generating-images-with-coupled-oscillators/}.
+\newblock Accessed 2026-12-12.
+
+\bibitem[{{Unconventional AI}(2026{\natexlab{c}})}]{un0sparse}
+{Unconventional AI}. 2026{\natexlab{c}}.
+\newblock Less Is More: Scaling Dynamics with Sparsity.
+\newblock
+  \url{https://unconventional.ws/blog/less-is-more-scaling-dynamics-with-sparsity/}.
+\newblock Accessed 2026-12-12.
+
+\bibitem[{{Unconventional AI}(2026{\natexlab{d}})}]{untwin}
+{Unconventional AI}. 2026{\natexlab{d}}.
+\newblock System Modeling: The Substrate for Neural Co-Evolution.
+\newblock
+  \url{https://unconventional.ws/blog/system-modeling-the-substrate-for-neural-co-evolution/}.
+\newblock June 11. Accessed 2026-12-12.
+
+\bibitem[{{Unconventional AI}(2026{\natexlab{e}})}]{un02026}
+{Unconventional AI}. 2026{\natexlab{e}}.
+\newblock {Un-0}: An Image Generator Powered by a Simulated System of Coupled
+  Oscillators.
+\newblock Source-code repository and model release,
+  \url{https://github.com/unconv-ai/Un-0}.
+\newblock Accessed 2026-12-12.
+
+\bibitem[{{Unconventional AI}(2026{\natexlab{f}})}]{un0weights}
+{Unconventional AI}. 2026{\natexlab{f}}.
+\newblock {Un-0} Released Checkpoints.
+\newblock Hugging Face, \url{https://huggingface.co/un-ai/Un-0}.
+\newblock Revision 8b2f34a8d4ad, accessed 2026-12-12.
+
+\bibitem[{Wang and Achour(2026)}]{wang2026}
+Wang, Y.-N.; and Achour, S. 2026.
+\newblock Generative Models on Analog Hardware with Dynamics.
+\newblock ArXiv:2606.27294.
+
+\bibitem[{Wright et~al.(2022)Wright, Onodera, Stein, Wang, Schachter, Hu, and
+  McMahon}]{wright2022}
+Wright, L.~G.; Onodera, T.; Stein, M.~M.; Wang, T.; Schachter, D.~T.; Hu, Z.;
+  and McMahon, P.~L. 2022.
+\newblock Deep Physical Neural Networks Trained with Backpropagation.
+\newblock \emph{Nature}, 601: 549--555.
+
+\bibitem[{Wu et~al.(2026)Wu, Song, Liu, Geng, and Li}]{wu2026}
+Wu, C.; Song, R.; Liu, C.; Geng, T.; and Li, A. 2026.
+\newblock {DS-ISA}: Instruction Set Architecture for Dynamical System Units.
+\newblock In \emph{Proceedings of the 53rd Annual International Symposium on
+  Computer Architecture}.
+
+\bibitem[{Zhang et~al.(2020)Zhang, Gao, Unterman, and Arodz}]{zhang2020}
+Zhang, H.; Gao, X.; Unterman, J.; and Arodz, T. 2020.
+\newblock Approximation Capabilities of Neural {ODEs} and Invertible Residual
+  Networks.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119, 11086--11095. PMLR.
+
+\bibitem[{Zhu et~al.(2022)Zhu, Jin, Zhu, and Tang}]{zhu2022}
+Zhu, A.; Jin, P.; Zhu, B.; and Tang, Y. 2022.
+\newblock On Numerical Integration in Neural Ordinary Differential Equations.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162, 27527--27547. PMLR.
+
+\end{thebibliography}

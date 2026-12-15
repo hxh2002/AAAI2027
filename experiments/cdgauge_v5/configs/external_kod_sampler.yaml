@@ -1,0 +1,11 @@
+experiment: EXT
+model: kod_sampler
+kod_root: external/OrientationDiffusion
+shim_root: cdgauge_v5/vendor/kod_shim
+checkpoint: external/OrientationDiffusion/models/kod_snapshots/epoch500.pt
+output_root: cdgauge_v5/runs_external
+seed: 20261028
+device: auto
+num_states: 2
+coarsen: [1, 10, 25]
+chunk_size: 64

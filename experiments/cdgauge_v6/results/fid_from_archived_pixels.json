@@ -1,0 +1,18 @@
+{
+  "factory_euler10": {
+    "fid": 18.17291597901891,
+    "source_pixels_sha256": "87b461ff7ebef9476ce37d0147b2d20b7df45dbb40b351aa62a3a773eaa1329c"
+  },
+  "field_fp64_dopri5": {
+    "fid": 22.660135026062676,
+    "source_pixels_sha256": "ca4a4ac9802d9323ea5b16f6eb00f8547ce254a27717a2bb071e9bf3b41b48d6"
+  },
+  "field_fp64_euler10": {
+    "fid": 18.172382902870197,
+    "source_pixels_sha256": "3b35626eb40e8a3433c1ccfc155c29eefdf2cc19f4a837cb5f407a9f7e17178f"
+  },
+  "field_fp64_dopri5_strict": {
+    "fid": 22.66049078881042,
+    "source_pixels_sha256": "67fc8ec6bd4cbd96c10f97cb359bb6601ca04020f5af533e1fc4e4fdf6291eb4"
+  }
+}

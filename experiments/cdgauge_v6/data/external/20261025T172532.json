@@ -1,0 +1,177 @@
+{
+  "claim_boundary": "counts describe the saved finite samples only; per-direction sign statistics are not pooled into a prevalence estimate",
+  "dtype": "float64",
+  "evidence_level": "descriptive float arithmetic, not certificates",
+  "model": "otflow",
+  "num_steps": 18,
+  "per_source": [
+    {
+      "condition_max": 1783.5119132737618,
+      "counts": {
+        "negative": 1,
+        "positive": 255,
+        "zero": 0
+      },
+      "direction": "forward",
+      "logabsdet_min": 7.651537755706971,
+      "negative_witnesses_found": 1,
+      "parity_error": 5.440092820663267e-15,
+      "source": "forward_steps02",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 5.238584280014038
+    },
+    {
+      "condition_max": 1157.9079686480286,
+      "counts": {
+        "negative": 0,
+        "positive": 256,
+        "zero": 0
+      },
+      "direction": "forward",
+      "logabsdet_min": 7.614506144905915,
+      "negative_witnesses_found": 0,
+      "parity_error": 1.7763568394002505e-15,
+      "source": "forward_steps04",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 6.75053858757019
+    },
+    {
+      "condition_max": 1174.079823552359,
+      "counts": {
+        "negative": 0,
+        "positive": 256,
+        "zero": 0
+      },
+      "direction": "forward",
+      "logabsdet_min": 7.551970026326617,
+      "negative_witnesses_found": 0,
+      "parity_error": 6.661338147750939e-15,
+      "source": "forward_steps06",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 9.060566425323486
+    },
+    {
+      "condition_max": 1177.9062193018644,
+      "counts": {
+        "negative": 0,
+        "positive": 256,
+        "zero": 0
+      },
+      "direction": "forward",
+      "logabsdet_min": 7.542770019610902,
+      "negative_witnesses_found": 0,
+      "parity_error": 4.6629367034256575e-15,
+      "source": "forward_steps09",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 12.377657890319824
+    },
+    {
+      "condition_max": 1179.0613483800655,
+      "counts": {
+        "negative": 0,
+        "positive": 256,
+        "zero": 0
+      },
+      "direction": "forward",
+      "logabsdet_min": 7.540713472289461,
+      "negative_witnesses_found": 0,
+      "parity_error": 4.440892098500626e-15,
+      "source": "forward_steps18",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 22.03716802597046
+    },
+    {
+      "condition_max": 1787.4298614933182,
+      "counts": {
+        "negative": 9,
+        "positive": 247,
+        "zero": 0
+      },
+      "direction": "inverse",
+      "logabsdet_min": -66.232758370982,
+      "negative_witnesses_found": 9,
+      "parity_error": 2.6645352591003757e-15,
+      "source": "inverse_steps02",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 5.248972654342651
+    },
+    {
+      "condition_max": 1043.5497838436527,
+      "counts": {
+        "negative": 0,
+        "positive": 256,
+        "zero": 0
+      },
+      "direction": "inverse",
+      "logabsdet_min": -70.78201290116198,
+      "negative_witnesses_found": 0,
+      "parity_error": 8.881784197001252e-16,
+      "source": "inverse_steps04",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 6.916472434997559
+    },
+    {
+      "condition_max": 1287.6561336435907,
+      "counts": {
+        "negative": 0,
+        "positive": 256,
+        "zero": 0
+      },
+      "direction": "inverse",
+      "logabsdet_min": -71.4435408835744,
+      "negative_witnesses_found": 0,
+      "parity_error": 1.7763568394002505e-15,
+      "source": "inverse_steps06",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 9.152955770492554
+    },
+    {
+      "condition_max": 1347.9783107142364,
+      "counts": {
+        "negative": 0,
+        "positive": 256,
+        "zero": 0
+      },
+      "direction": "inverse",
+      "logabsdet_min": -71.54596670704944,
+      "negative_witnesses_found": 0,
+      "parity_error": 2.6645352591003757e-15,
+      "source": "inverse_steps09",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 12.514488697052002
+    },
+    {
+      "condition_max": 1358.9897681901089,
+      "counts": {
+        "negative": 0,
+        "positive": 256,
+        "zero": 0
+      },
+      "direction": "inverse",
+      "logabsdet_min": -71.56476717236232,
+      "negative_witnesses_found": 0,
+      "parity_error": 5.329070518200751e-15,
+      "source": "inverse_steps18",
+      "states": 256,
+      "status": "reused",
+      "wall_time_seconds": 22.211811542510986
+    }
+  ],
+  "status": "completed",
+  "stepper": "rk4",
+  "totals": {
+    "negative": 10,
+    "positive": 2550,
+    "states": 2560,
+    "zero": 0
+  }
+}

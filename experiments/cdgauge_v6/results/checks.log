@@ -1,0 +1,16 @@
+fid [-4.63140615 -3.63148479]
+recall_at_5 [0.06241   0.0923075]
+numerical symmetric upper 220.61764232571463
+symmetric eigenvalue min -8.306852854089602 max row squared 34.89009923549236
+unrounded pair bound 355.9207542372965
+class 0 signs at 100, 214, 218, 219, 221 -1 -1 1 1 1
+class 1 signs at 100, 214, 218, 219, 221 -1 -1 1 1 1
+class 2 signs at 100, 214, 218, 219, 221 -1 -1 1 1 1
+class 3 signs at 100, 214, 218, 219, 221 -1 -1 1 1 1
+class 4 signs at 100, 214, 218, 219, 221 -1 -1 1 1 1
+class 5 signs at 100, 214, 218, 219, 221 -1 -1 1 1 1
+class 6 signs at 100, 214, 218, 219, 221 -1 -1 1 1 1
+class 7 signs at 100, 214, 218, 219, 221 -1 -1 -1 1 1
+class 8 signs at 100, 214, 218, 219, 221 -1 -1 1 1 1
+class 9 signs at 100, 214, 218, 219, 221 -1 -1 1 1 1
+pair float max 2.1129847e-05 uint8 unequal 0

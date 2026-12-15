@@ -1,0 +1,25 @@
+experiment: EXT
+model: otflow
+otflow_root: external/OT-Flow
+checkpoint: external/OT-Flow/experiments/cnf/large/pretrained/pretrained_miniboone_checkpt.pth
+output_root: cdgauge_v5/runs_external
+seed: 20261026
+device: auto
+dtype: float64
+num_steps: 18
+stepper: rk4
+parity_states: 4
+finite_difference_states: 1
+finite_difference_step: 1.0e-6
+negative_witnesses: 4
+sources:
+  - {name: forward_steps02, kind: data, direction: forward, tspan: [0.0, 1.0], count: 256, num_steps: 2}
+  - {name: forward_steps04, kind: data, direction: forward, tspan: [0.0, 1.0], count: 256, num_steps: 4}
+  - {name: forward_steps06, kind: data, direction: forward, tspan: [0.0, 1.0], count: 256, num_steps: 6}
+  - {name: forward_steps09, kind: data, direction: forward, tspan: [0.0, 1.0], count: 256, num_steps: 9}
+  - {name: forward_steps18, kind: data, direction: forward, tspan: [0.0, 1.0], count: 256, num_steps: 18}
+  - {name: inverse_steps02, kind: latent, direction: inverse, tspan: [1.0, 0.0], count: 256, num_steps: 2}
+  - {name: inverse_steps04, kind: latent, direction: inverse, tspan: [1.0, 0.0], count: 256, num_steps: 4}
+  - {name: inverse_steps06, kind: latent, direction: inverse, tspan: [1.0, 0.0], count: 256, num_steps: 6}
+  - {name: inverse_steps09, kind: latent, direction: inverse, tspan: [1.0, 0.0], count: 256, num_steps: 9}
+  - {name: inverse_steps18, kind: latent, direction: inverse, tspan: [1.0, 0.0], count: 256, num_steps: 18}

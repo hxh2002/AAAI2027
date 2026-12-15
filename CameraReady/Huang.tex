@@ -1,0 +1,381 @@
+\documentclass[letterpaper]{article}
+\usepackage{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\pdfinfo{
+/TemplateVersion (2027.2)
+}
+\setcounter{secnumdepth}{0}
+\title{CD-GAUGE: When a Dynamical Generator Is Not a Flow}
+\author{
+Xinheng Huang\textsuperscript{\rm 1},
+Xiaoyang Tian\textsuperscript{\rm 1}\corresponding,
+Xinyue Wu\textsuperscript{\rm 1},
+Haoxuan Hu\textsuperscript{\rm 1},
+Hanyu Liu\textsuperscript{\rm 1},
+Shangze Li\textsuperscript{\rm 2}
+}
+\affiliations{
+\textsuperscript{\rm 1}City University of Hong Kong (Dongguan)\\
+\textsuperscript{\rm 2}Beijing University of Aeronautics and Astronautics\\
+xinheng.huang@cityu-dg.edu.cn, xiaoyang.tian@cityu-dg.edu.cn, 72401238@cityu-dg.edu.cn\\
+72515703@cityu-dg.edu.cn, hanyu.liu@cityu-dg.edu.cn, shangzeli@buaa.edu.cn
+}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+One goal of physical computing is to learn a system's interactions in simulation and then build it in hardware. Will the device and the simulation reach the same final state for every input? The simulation advances in steps. The device we consider evolves continuously. Smooth deterministic dynamics define a \emph{flow}: running it backward recovers a unique start, so distinct states never merge. A single numerical step, however, can merge them. We call this a \emph{collision}. No smooth flow on the same variables can reproduce a collision, even with different, time-dependent equations. We introduce CD-GAUGE to certify collisions. It gives lower bounds on how many inputs share a final state and how much error a flow must incur. We apply it to Un-0, an image generator that simulates coupled oscillators with ten Euler steps. One set of eight driving phases certifies collisions in every image class at all three model sizes. For the smallest model, every smooth flow on the same variables incurs a worst-case error of at least 0.024 radians, measured jointly over the eight driving phases. With fixed weights, all ten class maps admit exact smooth realizations on the same variables if and only if Euler takes at least 219 equal steps over one time unit. The solver is part of what a simulated generator computes.
+\end{abstract}
+
+\section{Introduction}
+
+In physical computing, a system performs a computation as it evolves \citep{wright2022,wang2026,haber2026}. Can we build a physical system with interactions learned in simulation? Un-0 generates images by simulating coupled oscillators \citep{un02026,un0blog}. Think of each oscillator as a clock hand. Its angle is its \emph{phase}, and its speed depends on the positions of the other hands. Eight driving hands steer the rest. Starting from random phases, the software updates all angles ten times. A decoder turns the final angles into pixels. The designers propose implementing the interactions in hardware \citep{un4d,un0blog}.
+
+Given the same starting angles, will the device and the simulation reach the same final angles? Different final angles can decode to similar pictures, yet a later computation may use the angles themselves \citep{wu2026}. We therefore compare final states, input by input.
+
+The answer depends on how time advances. As in a neural ordinary differential equation \citep{chen2018}, Un-0 learns how fast each hand moves. A \emph{numerical solver} turns speeds into new angles. Un-0 uses Euler's method, which holds each speed constant for one step. A physical oscillator can change speed during that step. This matters because smooth deterministic dynamics define a \emph{flow}. Tracing a trajectory backward recovers a unique start, so two distinct starts never meet. A single numerical step can bring them to the same state. We call this a \emph{collision} (Figure~\ref{fig:fold}). No smooth flow on the same variables can do this, even with different, time-dependent equations. In this sense, a dynamical generator may not be a flow.
+
+In practice, rounding can mimic or hide a collision. We introduce CD-GAUGE (Continuous-Deployment Geometric Audit of Underlying Generative Evolution), which uses exact integer arithmetic and rigorous interval bounds. We look for a local reversal of orientation, analogous to two hands swapping order. For these periodic updates, one reversal guarantees a collision. We ask three questions.
+\begin{enumerate}
+\item \textbf{Which inputs merge, and how many?} Tracking when paths first meet gives a lower bound on how many inputs share an endpoint. Eight starting angles certify collisions in every class at all three model sizes. For the smallest model (n1024), every start in our batches has a partner in the continuous state space.
+\item \textbf{How close can a flow come?} A flow can bring distinct states arbitrarily close, so a collision alone gives no positive error bound. Run a flow backward from a desired output. The selected input varies continuously with the output. If the flow closely matches the solver, the solver must send that input near the desired output. This constraint limits accuracy. For n1024, every smooth flow on the same phases incurs a worst-case error of at least 0.024 radians jointly over the eight driving phases.
+\item \textbf{When is an exact match possible?} For n1024, we vary only the number of equal Euler steps over one time unit. Class 7 still has a collision at 218 steps. From 219 steps onward, each class admits a smooth flow that matches the final state for every input.
+\end{enumerate}
+Do these state differences reach the images? Switching to an adaptive solver visibly changes some images. This comparison alone cannot tell us whether collisions cause the changes.
+
+\section{What Should a Device Reproduce?}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{Figures/fold.pdf}
+\caption{Three initial gaps reach zero in one Euler step (dots). The exact flow preserves order. The two extrema determine the error calculated below.}
+\label{fig:fold}
+\end{figure}
+
+A two-hand example shows what can go wrong. Let $x$ be the signed gap in radians between two hands that tend to synchronize, with $\dot x=-1.6\sin x$. In continuous time a small gap shrinks to about $e^{-1.6}x$ after one time unit. The leading hand stays ahead. One Euler step gives $x-1.6\sin x\approx-0.6x$ for small gaps, so the hands swap order. For larger gaps they keep their order. By continuity, a positive gap and a negative gap give the same final gap as perfect synchrony (Figure~\ref{fig:fold}).
+
+This example suggests three distinct tests for a device.
+
+\paragraph{The field.}
+Write $f_c$ for the learned velocity at class $c$. A device that implements this field follows $\dot x=f_c(x)$. The phases form a product of circles, called a torus. Smooth motion here has a unique solution forward and backward in time. Even for a time-dependent velocity $v$, the map $G_t$ from initial to current state is smooth with a smooth inverse, a \emph{diffeomorphism}. The variational equation gives \citep{arnold1992}
+\[
+ \det DG_T(x)=
+ \exp\left(\int_0^T \operatorname{div}v(t,G_t(x))\,dt\right)>0 .
+\]
+Dissipation can make this number very small. It cannot make it zero in finite time under these hypotheses.
+
+\paragraph{The state map.}
+Let $F_{c,h}=I+hf_c$ be one Euler step in real arithmetic with the stored weights. Can \emph{any} smooth deterministic evolution on the same phases give $G_1=F_{c,1/10}^{10}$ for every start? We allow a different field, time dependence and arbitrary coupling. We evaluate finite-precision software separately.
+
+\paragraph{The image law.}
+The distribution of images from random starts cannot tell us whether the state map is one-to-one. Divide a circle into three equal arcs. Map each linearly around the circle once, going forward, backward and forward. Almost every output has three inputs, yet the map preserves the uniform law. With any fixed decoder it gives the same image distribution as the identity. Image scores discard still more information \citep{theis2016}.
+
+\subsection{Relation to Prior Work}
+Solver choice matters in physical simulation \citep{untwin}. We study the released dense Un-0 checkpoints. Later sparsity experiments used 25 fourth-order Runge--Kutta steps in training and adaptive evaluation \citep{un0sparse}.
+
+Changing solvers can affect a trained model's accuracy \citep{ott2021,zhu2022}. Backward error analysis seeks modified equations that approximate a numerical update \citep{hairer2006}. We ask whether any smooth field can match the update exactly. We allow the field to vary in time. Requiring an autonomous field imposes further constraints \citep{palis1974}. We fix the dimension because extra variables can remove obstructions \citep{dupont2019,zhang2020}.
+
+Sufficiently small Lipschitz constants ensure invertibility in residual networks \citep{behrmann2019}. \citet{cui2023} test injectivity on specified domains under discretization. Here periodicity turns one local sign into a global count of inputs. Other oscillator models require checking the state space and update afresh \citep{song2025,miyato2025}.
+
+\section{The Eight Phases That Drive Un-0}
+The three dense CIFAR-10 models have widths $n=1024,2048,4096$. Each has $n$ main phases $\theta$ and eight \emph{conditioning phases} $\varphi$. A phase is an angle in $\mathbb T=\mathbb R/(2\pi\mathbb Z)$. We use $x=(\theta,\varphi)$ and call the unwrapped real coordinates a \emph{lift}. Let $K$ and $C$ denote the main and conditioning couplings, and $D^c$ the class drive. With zero coupling diagonals the velocities are
+\begin{align}
+ g_i(\varphi)&=\nu_i+\sum_j C_{ij}\sin(\varphi_j-\varphi_i),\label{eq:factor}\\
+ f^\theta_i(x)&=\omega_i+\sum_j K_{ij}\sin(\theta_j-\theta_i)\nonumber\\
+ &\quad+\sum_a D^c_{ia}\sin(\varphi_a-\theta_i).\label{eq:main}
+\end{align}
+The eight phases drive the main oscillators without feedback. Their motion is independent of both the main phases and the class label. The sampler starts all phases uniformly at random and updates them together. The decoder reads only the main phases. It uses their sines and cosines after subtracting their mean on the lift. A single extra turn can change this mean.
+
+One Euler step has the triangular form
+\[
+ F_{c,h}(\theta,\varphi)=
+ \big(B_{c,h}(\theta,\varphi),\Phi_h(\varphi)\big),
+ \qquad \Phi_h=I+hg .
+\]
+We call $\Phi_h$ the \emph{factor} and $\theta\mapsto B_{c,h}(\theta,\varphi)$ at fixed $\varphi$ a \emph{fiber map}. Each adds a periodic displacement to its input. Their derivatives form the diagonal blocks of $DF_{c,h}$. A negative determinant means that a map reverses local orientation, the analogue of reversing order on a line. If both blocks reverse, their signs cancel. We show why a factor reversal alone suffices to prove a collision.
+
+\section{How Many Starts Share a Finish?}
+\subsection{Why One Negative Sign Suffices}
+Let $H(x)=x+u(x)$ on $\mathbb R^d$, with $u$ smooth and $2\pi$-periodic in each coordinate. The lift obeys $H(x+2\pi k)=H(x)+2\pi k$. It defines a torus map and is proper on the lift, since $\|H(x)\|\geq\|x\|-\sup\|u\|$. Replacing $u$ by $su$, $0\le s\le 1$, deforms the identity into $H$. This deformation is proper uniformly in $s$. On either space the degree is therefore one \citep{milnor1965,degree}.
+
+The degree counts how many times the domain covers the target, with a sign for orientation. We use two consequences. First, $H$ is onto. Second, at a regular value $y$, where all preimages have invertible derivatives, each preimage contributes the sign of its determinant and
+\[
+ \#\{\text{positive preimages}\}
+ -\#\{\text{negative preimages}\}=1.
+\]
+If $\det DH(p)<0$, take a small neighborhood $U$ of $p$ on which $H$ is one-to-one and reversing. Every point of $U$ has a partner outside $U$ with the same output. Indeed, its contribution to the local degree is $-1$, so the remaining degree is $2$. This argument by excision works even if another preimage is singular. For a nearby regular output, at least two positive preimages accompany the negative one. Inverse neighborhoods give three disjoint branches over a common open set. A path from a negative to a positive point also crosses a singular derivative. Here a reversal means a negative determinant. We need no assumption on the type of the singularity.
+
+\subsection{Counting First Meetings}
+Write $x_t=F_t(x_{t-1})$ with $x_t=(\theta_t,\varphi_t)$ and $F_t=(B_t,\Phi_t)$. The steps may differ. Mark each step with $\det D\Phi_t(\varphi_{t-1})<0$. Counting these steps reveals collisions even when the final determinant is positive.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{Figures/meetings.pdf}
+\caption{Two reversals, three starts. One path joins the reference at step 1 and another at step 3. The signs cancel, but all three paths share an endpoint.}
+\label{fig:meet}
+\end{figure}
+
+\begin{theorem}[First-Meeting Multiplicity]\label{thm:meet}
+Suppose each factor and fiber map adds a smooth periodic displacement to its input. If a path has $k$ marked steps, its terminal state has at least $k+1$ initial states. If the terminal factor value is regular for the composed factor, the bound is $2k+1$.
+\end{theorem}
+\begin{proof}
+At a marked step $t$, choose $\varphi'_{t-1}\ne\varphi_{t-1}$ with the same factor output. Holding this new phase fixed, solve
+\[
+ B_t(\theta'_{t-1},\varphi'_{t-1})=\theta_t .
+\]
+A solution exists by surjectivity of the fiber. The new state differs at $t-1$ and agrees at $t$. Every earlier full step is onto, by solving the factor equation first and the fiber equation second. Pull the new state back to time zero. Its path could not have met the original earlier, since a deterministic update preserves equality. Different first meeting times thus give distinct partners (Figure~\ref{fig:meet}).
+
+If the terminal factor value is regular, every preimage of each visited $\varphi_t$ under $\Phi_t$ is regular. Otherwise surjectivity of the prefix would let us pull back a singular preimage, contradicting the chain rule for the composition. The signed count now gives at least two other preimages at every marked step. Pulling both back proves the second claim.
+\end{proof}
+
+This proof applies on the lift and the torus. By equivariance, distinct inputs with equal lifted outputs cannot differ by a lattice vector.
+
+\section{How Far Is the Target from a Flow?}
+Suppose a device closely matches the solver for every start. Pick a desired final state and run the device's flow backward to find the required input. Feed that input to the solver. It must return close to the desired state. As we vary the request, the input must vary continuously. How accurately can we meet all requests under this constraint?
+
+For a continuous map $f:X\to Q$ of compact metric spaces define the \emph{continuous right-inverse error}
+\[
+ e(f)=\inf_{S\in C(Q,X)}\ \sup_{q\in Q}d_Q(f(S(q)),q).
+\]
+A controller $S$ chooses an input for each request $q$. Zero error is classical approximate right invertibility \citep{geo1979,cerin1982}. An exact continuous right inverse attains zero. Surjectivity alone only lets us choose inputs point by point.
+
+\begin{theorem}[Projected Terminal Error]\label{thm:gap}
+Let $Q$ be a flat torus with wrapped Euclidean distance. Let $U$ be an open ball centered at $p$. Suppose $\Phi:Q\to Q$ has degree one and is an orientation-reversing homeomorphism onto its image near $\overline U$. Let $\delta$ be below the injectivity radius and at most the distance from $y=\Phi(p)$ to $\Phi(\partial U)$. For continuous $P:X\to Q$ and $g:X\to Q$,
+\[
+ \|g-\Phi P\|_\infty+e(g)\ \ge\ e(\Phi P)
+ \ \ge\ e(\Phi)\ \ge\ \delta ,
+\]
+where the norm denotes uniform distance.
+\end{theorem}
+\begin{proof}
+Use any controller for $g$ in $\Phi P$ and take the infimum. The resulting controllers $PS$ for $\Phi$ are a subset of all continuous ones. It remains to bound $e(\Phi)$.
+
+Suppose $\Phi H$ tracks the identity to within strictly less than $\delta$. Short geodesics give a homotopy to the identity, so $\deg H=1$. For $V=H^{-1}(U)$ we have $H(\partial V)\subseteq\partial U$. On $\partial V$ the homotopy starts at least $\delta$ from $y$ and travels less than $\delta$, so it misses $y$. Inside $V$ the preimages of $y$ under $\Phi H$ are precisely the preimages of $p$ under $H$. The local change of coordinates reverses orientation. By excision,
+\[
+ \deg(\Phi H,V,y)=-\deg(H,V,p)=-1 .
+\]
+The identity has local degree zero or one there, contradicting homotopy invariance.
+\end{proof}
+
+Let $P$ return the penultimate conditioning phases. For any homeomorphism $G$ of the full state, $g=\pi_\varphi G$ has an exact controller $S(q)=G^{-1}(\theta_*,q)$ at any fixed main output $\theta_*$. Thus the error bound holds for the conditioning phases alone, even if the device mixes all coordinates. The prefix can be arbitrary.
+
+For the scalar update $E(x)=x-a\sin x$, $1<a<2$, the reversing arc ends at $\pm b$ with $b=\arccos(1/a)$. Applying the theorem on smaller arcs and taking a limit gives $e(E)\ge a\sin b-b$. This is exact. Flatten the decreasing portion by replacing the lift with the midpoint of its running maximum from the left and running minimum from the right. The largest drop is $2(a\sin b-b)$, so this nondecreasing lift moves by at most half that. Mixing in an arbitrarily small fraction of the identity makes it strictly increasing. Its inverse supplies the matching upper bound. At $a=1.6$ this is half the drop between the extrema in Figure~\ref{fig:fold}, or .353 radians. At $a=1$ it vanishes even though the derivative at zero is singular.
+
+Reusing a controller for either target and taking infima in both directions gives $|e(f)-e(\tilde f)|\le\|f-\tilde f\|_\infty$ for targets on the same spaces. Thus perturbing the observed target by at most $\epsilon$ leaves a guaranteed gap of $\delta-\epsilon$ for an exactly controllable device.
+
+\section{A Common Witness Across Widths}
+We use the three dense CIFAR-10 checkpoints at revision \texttt{8b2f34a8} \citep{un0weights}. The archive records the full file digests and the two conditioning tensors at each width. Coupling directions, masks and scales follow the released code.
+
+For $J=Dg$ in Eq.~\eqref{eq:factor}, write $A_h=I+hJ(p)$. Off the diagonal $J_{ij}=C_{ij}\cos(p_j-p_i)$, and each row sums to zero. At all three widths choose
+\[
+ p=(\pi/2)(0,2,1,1,1,0,2,0).
+\]
+Different parities decouple in the derivative. In the five- and three-coordinate blocks, each row of $A_h$ sums to one. Subtracting a reference row and dropping its coordinate removes a unit eigenvalue in each block. This leaves determinants of orders four and two. With stored binary32 coefficients and $h=.1$ their signs are exact by integer elimination \citep{bareiss}. In order of increasing width the signs are $(-,+),(+,-),(-,+)$. The reversing block switches twice. The same input proves a full collision in every class at each width.
+
+\subsection{From a Sign to an Error in Radians}
+
+At $p=\pi b$ with $b\in\{0,1\}^8$, every cosine is exactly $1$ or $-1$. The stored couplings are dyadic. Rational $h$ therefore gives an exact rational matrix, even though the phases contain $\pi$. A common rotation has no effect, so fixing $b_0=0$ leaves only 128 patterns.
+
+Let $R_i$ and $L_i$ be the absolute row and column sums of $C$. Taking the product of the maximum absolute row and column sums of $J$ bounds its squared spectral norm by
+\[
+ 2\max_i R_i\max_j(R_j+L_j)<M^2 .
+\]
+For $h_0=1/10$, we clear denominators and use fraction-free elimination for the sign of $\det A_{h_0}$. We certify $\sigma_{\min}(A_{h_0})>s_0$ by positive leading principal minors of $A_{h_0}^{\mathsf T}A_{h_0}-s_0^2I$. For $h\in[.099,.101]$ write $\alpha=h/h_0$. Since $A_h=\alpha A_{h_0}+(1-\alpha)I$, the least singular value exceeds $.99s_0-.01$. No sign can change in this interval.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}rcrcccc@{}}
+\toprule
+$n$ & $b$ & $M$ & $s_0$ & $s$ & $r$ & $\delta$\\
+\midrule
+1024 & \texttt{01000000} &36&.1844&.170&.21&.024\\
+2048 & \texttt{00000011} &29&.1006&.089&.17&.010\\
+4096 & \texttt{01110011} &26&.1527&.140&.22&.021\\
+\bottomrule
+\end{tabular}
+\caption{Exact certificates for all ten classes. At $h=.1$ the negative patterns number 27, 10 and 21 of 128. The lower singular bound $s$, input radius $r$ and terminal error bound $\delta$ hold throughout $[.099,.101]$. Distances are in radians.}
+\label{tab:witness}
+\end{table}
+
+Binary phases offer a second advantage. The cosine has zero first derivative at every phase difference. At displacement $v$ the change in each cosine is bounded by $(v_j-v_i)^2/2\le\|v\|_2^2$. Using the same matrix norm bound with $B=.101M$ gives
+\[
+ \|D\Phi_h(p+v)-A_h\|_2\le B\|v\|_2^2 .
+\]
+For Table~\ref{tab:witness}, $Br^2<s<.99s_0-.01$. On the radius-$r$ ball the derivative stays nonsingular and reversing. Integrating along a chord and bounding the remainder from $A_h$ gives a lower distance ratio $s-Br^2>0$. The entire image lies within $(1+B)r<2$ of its center on the lift, so distinct images there cannot be lattice translates. Along a radius, integration gives the sharper boundary estimate
+\[
+ d_Q(\Phi_h(p+v),\Phi_h(p))
+ \ge sr-Br^3/3>\delta,\qquad \|v\|_2=r .
+\]
+The map is injective on the ball, yet every input in it has a partner \emph{outside} the ball. By Theorem~\ref{thm:gap}, even prescribing only the final step forces a terminal error. For example, every smooth flow on the n1024 phases must miss the ten-step target by at least .024 radians at some input. This is the joint error in the eight driving angles. It does not imply an error of .024 in each angle or a visible change in the picture.
+
+
+
+Even discarding a common rotation leaves these bounds intact. With $V=\mathbf1^\perp$ and orthogonal projector $\Pi$ onto $V$, the relative phases live in $V/(2\pi\Pi\mathbb Z^8)$. Since $A_h\mathbf1=\mathbf1$, the induced derivative has the same determinant. For $v\in V$, minimizing $\|A_h(v+t\mathbf1)\|$ over $t$ gives $\|\Pi A_hv\|\ge s\|v\|$. Projection preserves the variation bound. The injectivity radius is at least $\pi/\sqrt2$ since nonconstant integer vectors have two entries differing by at least one. Fixing the last phase to zero supplies a continuous section.
+
+\section{What a Final Determinant Misses}
+Do reversals also occur at inputs used to generate images? We take three n1024 CPU batches (seeds 20261025 through 20261027), each with 100 starts per class in class order. The same 3,000 sets of eight driving phases serve as probes at each width.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/prefix.pdf}
+\caption{Each panel tracks 3,000 paths. At each Euler step, the shaded gap counts paths whose reversals have canceled in pairs, leaving a positive factor determinant.}
+\label{fig:prefix}
+\end{figure}
+
+We enclose the real trajectory starting at each exact binary32 input. At every step we form a dyadic center matrix $A$ and an entrywise error bound $E$. If
+\[
+ A^{\mathsf T}A-\|E\|_F^2 I\succ0,
+\]
+the segment from $A$ to every admissible matrix avoids singularity, so they all have the same determinant sign. The verifier uses integer arithmetic on a $2^{-96}$ grid. It encloses sine and cosine by a Taylor polynomial and propagates both the signed linearization and a quadratic remainder. Such enclosures are essential when a trajectory supplies the next evaluation point \citep{moore2009,rump2010,johansson2017}. We allow $|h_t-.1|\le 2\times10^{-9}$ independently at each step. This covers the rounded constant. A separate check with the unequal binary32 time increments used on CPU gives the same signs. Both checks use real arithmetic within each step.
+
+We certify all 90,000 signs. At n1024 the final factor determinant is negative on 1,464 paths. Tracking each step identifies 1,534 more paths with 2, 4, 6, 8 or 10 reversals, for a total of 2,998 (Figure~\ref{fig:prefix}). The 85 paths that reverse at all ten steps each have at least eleven inputs sharing their endpoint. We use $k+1$ because a single path cannot establish regularity of all inverse branches. At n2048 and n4096 the counts rise from 1,475 to 2,239 and from 1,519 to 2,783.
+
+\paragraph{A check beyond the sign test.}
+For the two remaining n1024 inputs (zero-based rows 478 and 1975), we look for a second input to the last step. In each case a radius-.001 ball about a candidate $z$ excludes the true penultimate phase. The least singular value at $z$ exceeds .0299 and the derivative varies by at most $14\|v\|_2$ at displacement $v$. The image boundary lies at least
+\[
+ .0299(.001)-7(.001)^2=.0000229
+\]
+from the center image. The true targets lie within $1.8\times10^{-6}$ and $1.25\times10^{-5}$ respectively. Local degree supplies the missing inverse in each ball. Lifting through the fiber and prefix now gives a partner for every one of the 3,000 n1024 inputs. The partner can lie anywhere in the continuous state space. It need not be another member of the batch.
+
+\paragraph{How common are partners?}
+In a separate experiment we sampled 10,000 equal-mass phase boxes at n1024. Eight independent uniform 64-bit words each select one of $2^{64}$ intervals on a circle. In 9,990 boxes the verifier proves a reversal throughout the box. Under uniform sampling, the one-sided 99\% exact binomial lower confidence limit, rounded down, is 99.798\% \citep{clopper}. Each successful box contributes its full mass, so the same lower limit applies to the probability that a random start has a partner somewhere in the continuous domain. Two independent draws can still have probability zero of landing on a matching pair.
+
+For each fixed schedule the stronger $2k+1$ bound applies almost everywhere. The composed factor is real analytic. Its Jacobian determinant cannot vanish identically since its signed integral is the torus volume. The critical set is therefore null \citep{mityagin}. Its image is null by smoothness, and the preimage of that image off the critical set is null by a countable cover of local inverse charts. This almost-everywhere result does not certify regularity for any particular sampled input.
+
+\paragraph{A pair in the initialization cube.}
+A torus partner need not give equal mean-relative readouts. For class 4 at n1024 we also certify two interior starts using the binary64 value of .1 as an exact step. For candidates $a,b$, set $q(x)=F_{4,h}(x)-F_{4,h}(a)+2\pi k$ with $k$ chosen by rounding the winding difference. On the radius-$3.5\times10^{-12}$ cube about $b$ an approximate inverse $L$ satisfies
+\[
+ \|Lq(b)\|_\infty<3.3\times10^{-12},\quad
+ \sup_x\|I-LDq(x)\|_\infty<.015 .
+\]
+Thus $x-Lq(x)$ contracts the cube into itself and $L$ is invertible. Both centers have absolute coordinates below 3.14 and differ by over a radian in one coordinate. The resulting root and $a$ agree on the torus after one step. The main windings sum to zero, so the two lift means and periodic features agree through the remaining steps.
+
+\section{Does the Solver Change the Pictures?}
+Would a more accurate solution of the learned equations change the images? We keep the n1024 weights, starts, labels, horizon, readout and native-precision decoder fixed. We repeat binary32 Euler in binary64 to check arithmetic and clock rounding. Adaptive binary64 Dormand--Prince integration (DOPRI5) \citep{dopri} estimates the flow. We tighten relative and absolute tolerances from $(10^{-9},10^{-11})$ to $(10^{-11},10^{-13})$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figures/pairs.pdf}
+\caption{The same input under two solvers. Each column uses the first start in its class for seed 20261025. The car looks similar under both solvers, while the outline of the deer changes.}
+\label{fig:pairs}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Solver and arithmetic & Clean-FID $\downarrow$ & Recall@5 $\uparrow$\\
+\midrule
+Factory Euler/10 &18.173&.43120\\
+Euler/10, FP64 &18.172&.43096\\
+DOPRI5, FP64 &22.660&.34782\\
+DOPRI5, tighter &22.660&.34786\\
+\bottomrule
+\end{tabular}
+\caption{Paired n1024 generations. Each row pools 3,000 generated images before computing either metric. All rows use the same CIFAR-10 training reference.}
+\label{tab:quality}
+\end{table}
+
+We use the CIFAR-10 training split \citep{krizhevsky2009} to match the checkpoints' training data. Clean-FID estimates the Fr\'echet distance between Gaussian fits to the generated and training image features \citep{parmar2022}. Recall@5 measures the fraction of 50,000 training features covered by balls around generated features, each radius set by the fifth nearest generated neighbor \citep{kynkaanniemi2019}.
+
+The scores barely change when we increase precision or tighten the tolerances (Table~\ref{tab:quality}). The adaptive solutions agree within $2.4\times10^{-7}$ radians in batch RMS. Switching from factory Euler to DOPRI5 gives a median wrapped phase RMS difference of .761 radians and visible changes (Figure~\ref{fig:pairs}).
+
+Clean-FID rises by 4.487 and recall falls by .08338, with the same direction in all three batches. In 200 paired bootstrap draws within the 30 seed-by-class groups, the central 95\% ranges for these changes are $[3.63,4.63]$ and $[-.0923,-.0624]$. These describe resampling sensitivity at fixed features and references. Repeated samples affect neighbor radii.
+
+How well do changes in phase predict changes in pixels? The Spearman correlation with mean absolute RGB change is .328 for full phase RMS and .117 for the eight driving phases alone. The decoder sees those eight phases only through their effect on the main oscillators.
+
+Solver comparisons depend on sample size and protocol \citep{un0blog,chong2020}. Changing solvers alters the entire trajectory, so we cannot attribute the score changes to collisions.
+
+\section{When a Finer Step Helps}
+Can we certify a continuous implementation for a different step count? Write $h=1/N$. For a smooth periodic field $f$, the condition $h\sup\|Df\|_2<1$ makes $H_s=I+shf$ invertible for every $0\le s\le1$. For any target $y$, the equation $x=y-shf(x)$ is a contraction. In the triangular case we can first invert the factor and then the main fiber. Only the two diagonal derivative blocks need satisfy this bound. The inverse is smooth by the implicit function theorem. Thus the time-dependent velocity
+\[
+ v(s,y)=hf(H_s^{-1}(y))
+\]
+realizes the step. A smooth change of clock that pauses near the endpoints lets us concatenate steps over unit time.
+
+At n1024, let $r_i$ and $d_i$ be the absolute row sums of $K$ and $D^c$. Bounding the spectral norm by the geometric mean of the maximum absolute row and column sums gives strict upper bounds of 36 and 427 for the factor and main velocity derivatives, respectively. Thus $N\ge427$ suffices. 
+
+We test Euler and fourth-order Runge--Kutta (RK4) on the same 160 starts (16 per class). At ten steps, 808 of 1,600 Euler updates and 673 RK4 updates have negative full determinants. Another 589 Euler updates reverse both blocks. At 50 and 100 Euler steps we find no negative signs in 8,000 and 16,000 full determinants, respectively. Yet all ten classes have collisions at 100 steps (Figure~\ref{fig:bounds}). The sample covers only states visited along these paths. To rule out an exact match, it suffices to find a single reversal anywhere in the state space. To establish a match, we must cover every possible start.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/boundary.pdf}
+\caption{At 100 Euler steps, none of 16,000 sampled updates has a negative determinant (left), yet all ten classes have collisions. The grid shows which n1024 class maps we can certify near the threshold. Gray cells remain unresolved.}
+\label{fig:bounds}
+\end{figure}
+
+\subsection{A Sharp Euler Threshold at 219 Steps}
+\begin{theorem}\label{prop:boundary}
+For the dense n1024 checkpoint at unit time, all ten class maps with $N$ equal Euler steps admit smooth time-dependent realizations on the same phases if and only if $N\ge219$. Every class has collisions for $1\le N\le214$. Class 7 has collisions through $N=218$.
+\end{theorem}
+
+\begin{proof}
+How does a small change in one phase affect that oscillator's velocity? To force a reversal, we choose phases that make one diagonal derivative as negative as possible. For the converse we show that two rows cannot approach this extreme together.
+
+First take $N\ge100$. Fix $c$ and pick a main row $i$ maximizing $R=r_i+d_i$. Set $\theta_i=0$. Assign every other main phase zero for $K_{ij}\ge0$ and $\pi$ otherwise. Do the same for the drive using $D^c_{ia}$. This makes the $i$th main diagonal velocity derivative exactly $-R$.
+
+Multiply the main step derivative by $N$, conjugate by the diagonal matrix of phase signs, and move row and column $i$ to the front. The result has the form
+\[
+ \begin{pmatrix}
+ N-R & b^{\mathsf T}\\
+ d & NI+E
+ \end{pmatrix}.
+\]
+Here $b,d$ are the deleted row and column of $K$ without their diagonal entries. The other diagonal velocity derivatives have magnitude below 38, and $\|K\|_2<52$. Thus $\|E\|_2<90$ and the lower block has positive determinant for $N\ge100$. Direct integer bounds on the ten selected rows give
+\[
+ R>214.74,\quad \|b\|_2\|d\|_2<66,\quad |b^{\mathsf T}d|<6 .
+\]
+For class 7 the chosen zero-based row is 652 and $R>218.278$. To sign the Schur complement, bound the magnitude of $b^{\mathsf T}(NI+E)^{-1}d$ by $66/(N-90)$. Up to $N=200$ this is at most 6.6. Above 200, subtract $I/N$ from the inverse to obtain a sharper bound
+\[
+ u(N)=6/N+5940/(N(N-90)).
+\]
+The convex function $N+u(N)$ is below $214.74$ at 200 and 214, and below $218.278$ at 218. The Schur complement is therefore negative on the indicated intervals. The factor derivative has positive determinant since $N>36$. The full step reverses orientation, so it merges inputs. The remaining steps preserve their equality.
+
+For $1\le N\le19$ except $17$, integer evaluation finds a negative factor determinant among the 128 binary patterns. Use $(\pi/2)(0,2,1,0,0,0,0,0)$ for $N=17$.
+
+For $20\le N\le99$ start with row 652 aligned in each class. Write $-m_j$ for the main diagonal velocity derivatives. Among $j\ne652$ flip the phase sign at the largest $m_j$ (first in a tie) until all these $m_j<10$. In at most 197 flips per class this leaves $m_{652}>120$. With $W=(K+K^{\mathsf T})/2$, the bound $W\succ-9I$ below puts the remaining block above $(N-19)I$ in symmetric part. Thus it has positive determinant by interpolation and inverse norm below $1/(N-19)$. The same cross norm bound of 66 holds. Since $N+66/(N-19)<120$ throughout this interval, the main fiber reverses and merges starts at fixed conditioning input.
+
+For the converse, the symmetric off-diagonal part of $D_\theta f^\theta$ is $PWP+SWS$, with $P,S$ diagonal matrices of cosines and sines of the main phases. Since $W\succ-9I$ and $P^2+S^2=I$, this part exceeds $-9I$. Each row has squared norm below 35.
+
+Two rows cannot both exert their strongest pull. Suppose $m_i>209$. For $j\ne i$ put $t=\cos(\theta_i-\theta_j)$. In each column $l$, let $a_l,b_l$ be $K_{il},K_{jl}$ rounded down to a grid of spacing $u=2^{-14}$. Let $z_l$ be the smallest positive grid point at least $\sqrt{a_l^2+b_l^2}$. Maximizing the two rounded terms over $\theta_l$ gives
+\[
+ \sqrt{a_l^2+b_l^2+2a_lb_lt}\le z_l+a_lb_lt/z_l .
+\]
+Sum before maximizing over $t$. With $w_l=a_lb_l/z_l$ rounded down to the same grid, we obtain
+\[
+ m_i+m_j\le d_i+d_j+\sum_l z_l+
+ \left|\sum_l w_l\right|+3nu<357 .
+\]
+The three rounding errors cost at most $3u$ per column. The maximum bound over all 287 possible rows $i$ and all $j\ne i$ is below 356.110, even maximizing each drive separately.
+
+Thus the symmetric part of $219I+D_\theta f^\theta$ is positive definite. Indeed, if all $m_i\le209$ this is immediate. Otherwise remove the exceptional row and column. All remaining $m_j<148$, so the remaining block exceeds $62I$. Since $m_i<218.279$, the Schur complement exceeds $219-218.279-35/62>0$. Every interpolated fiber for $N\ge219$ is therefore injective by integration on line segments and onto by degree one. Invert the factor first and use the smooth clock above.
+\end{proof}
+
+The bounds use integer arithmetic. For $A=\lfloor2^{20}K\rfloor$, the maximum absolute row sum of $A^{\mathsf T}A$ is $2877947732519751$, giving $\|K\|_2<52$ after allowing $1024/2^{20}$ for rounding. Rounding a numerical Cholesky factor of $W+8.75I$ to the same grid gives $L$. Every diagonal of $W+9I-LL^{\mathsf T}$ exceeds the sum of the off-diagonal magnitudes in its row by more than .249.
+
+\section{Conclusion}
+
+Can a device that evolves continuously reproduce a generator learned through discrete simulation? Not always. Numerical updates can merge distinct states, whereas smooth deterministic flows keep them distinct. CD-GAUGE turns this observation into certified tests. For Un-0, it certifies collisions under ten Euler steps in every class at all three model sizes. Tracking when trajectories first meet reveals collisions that a test of the final determinant alone can miss. For n1024, every smooth flow on the same phases incurs a worst-case error of at least 0.024 radians, measured jointly over the eight driving phases. With the weights fixed, an exact match for every class becomes possible exactly when the number of equal Euler steps rises from 218 to 219. The matching flow may follow different equations from those learned in training.
+
+These results suggest three options for physical deployment: audit the solver-defined map before building hardware, train with solver updates that are certified to admit smooth realizations, or give the physical system extra state variables. Deployment should also state its goal. Reproducing the learned equations, the final state for each input, and the output distribution are different objectives. Changing the solver changes the generated images, yet close image agreement can still conceal different internal states.
+
+Our study has limits. The paired experiments do not show that collisions cause the image changes. Whether a positive error bound holds for the main phases read by the decoder remains open. We do not estimate the cost or efficiency of a hardware implementation. When the internal state matters, the solver is part of the model.
+
+\section*{Ethical Statement}
+The study uses public weights and simulated trajectories. Figure~\ref{fig:pairs} shows generated images selected by a fixed rule. Our measurements concern a computational model. They give no estimate of hardware energy savings or training-data leakage. Code and data are available at \mbox{\url{https://github.com/hxh2002/cd-gauge}}.
+
+\section*{Acknowledgments}
+The research team acknowledges the financial support by Department of Science and Technology of Guangdong Province (No.~2025QN12L157).
+
+\bibliography{references}
+\end{document}

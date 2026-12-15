@@ -1,0 +1,101 @@
+[
+  {
+    "method": "Euler",
+    "N": 5,
+    "total": 800,
+    "full": 409,
+    "factor": 420,
+    "main": 407,
+    "both": 209
+  },
+  {
+    "method": "Euler",
+    "N": 10,
+    "total": 1600,
+    "full": 808,
+    "factor": 1181,
+    "main": 805,
+    "both": 589
+  },
+  {
+    "method": "Euler",
+    "N": 15,
+    "total": 2400,
+    "full": 1195,
+    "factor": 281,
+    "main": 1200,
+    "both": 143
+  },
+  {
+    "method": "Euler",
+    "N": 20,
+    "total": 3200,
+    "full": 1509,
+    "factor": 0,
+    "main": 1509,
+    "both": 0
+  },
+  {
+    "method": "Euler",
+    "N": 25,
+    "total": 4000,
+    "full": 1797,
+    "factor": 0,
+    "main": 1797,
+    "both": 0
+  },
+  {
+    "method": "Euler",
+    "N": 40,
+    "total": 6400,
+    "full": 263,
+    "factor": 0,
+    "main": 263,
+    "both": 0
+  },
+  {
+    "method": "Euler",
+    "N": 50,
+    "total": 8000,
+    "full": 0,
+    "factor": 0,
+    "main": 0,
+    "both": 0
+  },
+  {
+    "method": "Euler",
+    "N": 100,
+    "total": 16000,
+    "full": 0,
+    "factor": 0,
+    "main": 0,
+    "both": 0
+  },
+  {
+    "method": "RK4",
+    "N": 5,
+    "total": 800,
+    "full": 380,
+    "factor": 345,
+    "main": 389,
+    "both": 177
+  },
+  {
+    "method": "RK4",
+    "N": 10,
+    "total": 1600,
+    "full": 673,
+    "factor": 0,
+    "main": 673,
+    "both": 0
+  },
+  {
+    "method": "RK4",
+    "N": 25,
+    "total": 4000,
+    "full": 0,
+    "factor": 0,
+    "main": 0,
+    "both": 0
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "artifacts": [
+    {
+      "name": "x0.npy",
+      "sha256": "c5708d0a6216d6894bfbc4f664f072882e3976407a3ac2dcab71bf4eda4963a1"
+    }
+  ],
+  "audit_dtype": "float64",
+  "audited_object": "conditional T-step Kuramoto map Phi_c: x_0 -> x_T of the first KLayer, with frozen x_0 and a fixed patch-embedding condition c",
+  "checkpoint": {
+    "arch": {
+      "J": "attn",
+      "L": 1,
+      "T": 8,
+      "c_norm": "none",
+      "ch": 128,
+      "gamma": 1.0,
+      "gta": true,
+      "imsize": 32,
+      "n": 4,
+      "psize": 4
+    },
+    "checkpoint": "external/akorn/runs/tetrominoes_akorn_attn/ema_49.pth",
+    "checkpoint_bytes": 2239941,
+    "checkpoint_epoch": 49,
+    "checkpoint_sha256": "5f3dcc088b7782e135404bf91452b00e1760dee83b7ae56034b8b4042e72560f",
+    "constructor_defaults_applied": {
+      "autorescale": false,
+      "global_omg": false,
+      "heads": 8,
+      "init_omg": 0.01,
+      "ksize": 1,
+      "learn_omg": false,
+      "maxpool": true,
+      "no_ro": false,
+      "project": true,
+      "use_omega": false,
+      "use_ro_x": false
+    },
+    "parameters": 278401,
+    "source": {
+      "files": {
+        "README.md": "a7a21872d29b49b9bafa00bdc4451104f4df256a190b95b8500f193d8415b44a",
+        "scripts/synths.md": "797218f5cafb211dc0c98a93ff27b792fa8f82d998eb8131dbbf5d697ee89af6",
+        "source/layers/common_layers.py": "e3491fb42d350680efbc8fe2a9c809a603f8ff292bc2fd1be334ebe0638383de",
+        "source/layers/klayer.py": "dfff5bdc97ad5318170553e3045cf0c676bdfbcfe0d13ecc3c0775650d6e3f01",
+        "source/layers/kutils.py": "2c9a3cac0ee8a5f76677b360ce489b5c65a6d6419cd2919282449003aa78d5a0",
+        "source/models/objs/knet.py": "5a1d7a16b107251c275bc7f93c378b1ff4d28b188c68dc9f58d383d73fe7942f",
+        "train_obj.py": "4bb9df0d20855a1eff5fc47d617cab0a9e7948e2725c8d6c6dfcef75474c1b2e"
+      },
+      "git_commit": "eabbe2728c5b83836ce44f6d780b7cc37eea2a31",
+      "missing_files": [],
+      "paper": "https://arxiv.org/abs/2410.13821",
+      "root": "external/akorn",
+      "upstream": "https://github.com/autonomousvision/akorn",
+      "weight_search_scope": "GitHub releases, README, scripts and the HuggingFace hub were checked; no author-released checkpoint exists in any of them"
+    },
+    "weight_branch": "ema_model branch of the EMA wrapper, as used by eval_obj.py:457-460"
+  },
+  "claim_boundary": "no author-released weights exist, so this audits our reproduction of the official training command, not the paper's checkpoints; the tangent gains and the collapse search are local numerical observations, not certificates, and a failed collision search is not a proof of injectivity",
+  "dataset": {
+    "images_used": 4,
+    "note": "eval split of the self-converted tetrominoes TFRecord",
+    "path": "external/akorn/data/tetrominoes/tetrominoes_eval.npz",
+    "sha256": "f2024bd071340ae9ae0bbf807a8f5850f4ac3578ce60e8a81762b7f790da83ba",
+    "split": "eval"
+  },
+  "deterministic_given_x0_and_c": true,
+  "device": "cuda:0",
+  "evidence_level": "descriptive float arithmetic on a self-trained checkpoint",
+  "identity_lift_applicable": false,
+  "identity_lift_reason": "every group of n channels is renormalised to unit norm at each step, so the map lands on a product of spheres and has no identity component on R^d",
+  "model": "akorn",
+  "provenance": "self_trained_reproduction_not_official_release",
+  "radial_null_direction": {
+    "max_response": 3.1822210151040035e-11,
+    "scope": "directional derivative of Phi_c along x_0 itself; the map is exactly insensitive to it"
+  },
+  "released_pipeline_relation": "the official AKOrN.feature draws x_0 ~ N(0, I) per call, so the released forward pass is stochastic in its initial condition; freezing x_0 audits a different, deterministic object",
+  "rows": [
+    {
+      "collapse": {
+        "initial_separation": 0.4525483399593904,
+        "iterations": 200,
+        "optimizer": "adam",
+        "ratio": 0.002762585923502179,
+        "residual_norm": 0.0012502036736760907
+      },
+      "deterministic_replay_max_abs_diff": 0.0,
+      "image_sha256": "0c8a91fc2077a1ef93b871d7c94c3103d3cb40cad743c29877eb38480114e78f",
+      "index": 0,
+      "radial_response_norm": 3.1822210151040035e-11,
+      "sphere_invariant_max_deviation": 3.3306690738754696e-16,
+      "tangent_gain_linearity_max": 0.017557510852683325,
+      "tangent_gain_max": 5.540631898235696,
+      "tangent_gain_median": 4.267141252346438,
+      "tangent_gain_min": 3.875112171966706
+    },
+    {
+      "collapse": {
+        "initial_separation": 0.4525483399593904,
+        "iterations": 200,
+        "optimizer": "adam",
+        "ratio": 0.002474560608892656,
+        "residual_norm": 0.00111985829568327
+      },
+      "deterministic_replay_max_abs_diff": 0.0,
+      "image_sha256": "7748fc54e051d8d06c9a6db85167ae55c3449e2e6552f6b1d547f8cb8bc541e9",
+      "index": 1,
+      "radial_response_norm": 2.935943737464871e-11,
+      "sphere_invariant_max_deviation": 3.3306690738754696e-16,
+      "tangent_gain_linearity_max": 0.015759193420333252,
+      "tangent_gain_max": 5.82139472270148,
+      "tangent_gain_median": 4.828356261117797,
+      "tangent_gain_min": 4.282840664507149
+    },
+    {
+      "collapse": {
+        "initial_separation": 0.4525483399593905,
+        "iterations": 200,
+        "optimizer": "adam",
+        "ratio": 0.0030240545644305747,
+        "residual_norm": 0.0013685308730796743
+      },
+      "deterministic_replay_max_abs_diff": 0.0,
+      "image_sha256": "d54340648408e16c85cbb4163dae1773896ebabae7ada7c1b0fcd298e8a82e1c",
+      "index": 2,
+      "radial_response_norm": 3.130760961358029e-11,
+      "sphere_invariant_max_deviation": 3.3306690738754696e-16,
+      "tangent_gain_linearity_max": 0.02329070947874098,
+      "tangent_gain_max": 5.281331891978672,
+      "tangent_gain_median": 4.192269916211391,
+      "tangent_gain_min": 3.2677409429999926
+    },
+    {
+      "collapse": {
+        "initial_separation": 0.4525483399593904,
+        "iterations": 200,
+        "optimizer": "adam",
+        "ratio": 0.0026472667260526413,
+        "residual_norm": 0.0011980161623048532
+      },
+      "deterministic_replay_max_abs_diff": 0.0,
+      "image_sha256": "6663e2aed08bfd34380dea98663fe08c07be68b1e6b3beab530293655a052f4a",
+      "index": 3,
+      "radial_response_norm": 3.006839465307949e-11,
+      "sphere_invariant_max_deviation": 3.3306690738754696e-16,
+      "tangent_gain_linearity_max": 0.027619107988354825,
+      "tangent_gain_max": 5.023591881672655,
+      "tangent_gain_median": 4.107185826541437,
+      "tangent_gain_min": 3.488698691688645
+    }
+  ],
+  "sphere_invariant": {
+    "holding": true,
+    "max_deviation": 3.3306690738754696e-16
+  },
+  "status": "completed",
+  "tangent_gain": {
+    "max": 5.82139472270148,
+    "median_of_medians": 4.229705584278914,
+    "min": 3.2677409429999926
+  },
+  "task_key": "b0cd1371bfbe8cd595198209cb219d450d7f16fa8338b507d0c21b3f963102f2",
+  "tf32_enabled": false,
+  "training_reference": "scripts/synths.md: tetrominoes, --model=akorn --J=attn --L=1 --ch=128 --psize=4 --epochs=50 --c_norm=none"
+}

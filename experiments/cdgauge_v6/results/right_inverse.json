@@ -1,0 +1,14 @@
+{
+  "Euler_radians_display_only": {
+    "0": 0.0,
+    "1": 0.0,
+    "1.2": 0.07763941461392909,
+    "1.6": 0.35333480582181487,
+    "2": 0.6848532563722796
+  },
+  "polygon_turns_exact": {
+    "collapse": "0",
+    "three_traversals": "1/2",
+    "across_cut": "1/4"
+  }
+}

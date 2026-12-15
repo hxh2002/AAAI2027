@@ -1,0 +1,149 @@
+{
+  "1024": {
+    "sha256": "c334c3ceeefba2ed19e17fd9111699d65cb06a9a3296acbf42f17fea5cd28530",
+    "config": {
+      "n_oscillators": 1024,
+      "n_conditional_oscillators": 8,
+      "relativization": "mean_relative",
+      "solver": "euler",
+      "num_steps": 10
+    },
+    "parameterization": "standard",
+    "tensors": {
+      "omega": {
+        "shape": [
+          1,
+          1024
+        ],
+        "sha256": "9049496a3916cfab12f5445ada1302eead7634b8ce995046924769d14f6df708"
+      },
+      "K": {
+        "shape": [
+          1024,
+          1024
+        ],
+        "sha256": "af2d6dc3aac1b59623333971ecdd5212b81f8d88c0454d1bed083b589d354a34"
+      },
+      "omega_cond": {
+        "shape": [
+          1,
+          8
+        ],
+        "sha256": "c571688268e20e753bdeaaed8f65692f176ddd3eccb57f460073957816d532fe"
+      },
+      "K_cond": {
+        "shape": [
+          8,
+          8
+        ],
+        "sha256": "d296219fc897bb0804c284dc533f0c7c9b1e8a702cdc175f2146c20393f45501"
+      },
+      "K_drive": {
+        "shape": [
+          10,
+          1024,
+          8
+        ],
+        "sha256": "196d09cf0b6cc16e292987818b2a92e72fa7a1fb058dcd5ecb4eb9661915d12e"
+      }
+    }
+  },
+  "2048": {
+    "sha256": "36b3bc7f95debebacf5b3855c4ebaaeaf632d3f207bbdbc05ae1b445b6b25193",
+    "config": {
+      "n_oscillators": 2048,
+      "n_conditional_oscillators": 8,
+      "relativization": "mean_relative",
+      "solver": "euler",
+      "num_steps": 10
+    },
+    "parameterization": "standard",
+    "tensors": {
+      "omega": {
+        "shape": [
+          1,
+          2048
+        ],
+        "sha256": "f745cabd2b75e1607c0b647e4a76bde3bbe8640e5a9fc209ff56f309f0db2c93"
+      },
+      "K": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "sha256": "45c6b6a6b78b1bf8589165ebe6dc86713e960cddcdf7b620d99e9f57500e3406"
+      },
+      "omega_cond": {
+        "shape": [
+          1,
+          8
+        ],
+        "sha256": "7db5e7f5063bd1509399347d36af8aa2343b92b950b4ae0f8246f43cff1d2105"
+      },
+      "K_cond": {
+        "shape": [
+          8,
+          8
+        ],
+        "sha256": "d80a7a8348c5cea7e0f53385f83ae0e50bf56b2c9891092afd25b331829746de"
+      },
+      "K_drive": {
+        "shape": [
+          10,
+          2048,
+          8
+        ],
+        "sha256": "0161318d4db72c5fa23c8296b93e882ada0444124497392879db96ca9ff6d527"
+      }
+    }
+  },
+  "4096": {
+    "sha256": "59ec01ee29bd18e714dbbb47fd35a8444a31180247f66647ed822bfb0212de0d",
+    "config": {
+      "n_oscillators": 4096,
+      "n_conditional_oscillators": 8,
+      "relativization": "mean_relative",
+      "solver": "euler",
+      "num_steps": 10
+    },
+    "parameterization": "standard",
+    "tensors": {
+      "omega": {
+        "shape": [
+          1,
+          4096
+        ],
+        "sha256": "4be20ae2d000781d1b51d641eac6cb4fa26206e8f2be673430fa8929b46c87a9"
+      },
+      "K": {
+        "shape": [
+          4096,
+          4096
+        ],
+        "sha256": "5f7750321de26f5e2494fd84bb845a1de7a40029670fdf4a089bc6c42cecc7e4"
+      },
+      "omega_cond": {
+        "shape": [
+          1,
+          8
+        ],
+        "sha256": "b5369e6aa41724806d90c84117e8dddb4a8c254f0e7b0b937013010e30d76365"
+      },
+      "K_cond": {
+        "shape": [
+          8,
+          8
+        ],
+        "sha256": "b7dec3bc2c0892fb2fa0a967c6b14786c46da8a1c8c6f2034b2c00195ceda323"
+      },
+      "K_drive": {
+        "shape": [
+          10,
+          4096,
+          8
+        ],
+        "sha256": "db23fbaf3203ff8e69c51c07bd77b0bbbed422712327f486fa768ad61596c9d7"
+      }
+    }
+  }
+}

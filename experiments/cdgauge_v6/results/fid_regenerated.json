@@ -1,0 +1,30 @@
+{
+  "factory_euler10": {
+    "channels_changed": 1125,
+    "images_changed": 881,
+    "max_uint8_error": 1,
+    "clean_fid": 18.173160497065567,
+    "sha256": "d8b2c96d70cee3d96f6ed5332092603bdc85c7122631d4d17c972ba330d51ef7"
+  },
+  "field_fp64_euler10": {
+    "channels_changed": 516,
+    "images_changed": 470,
+    "max_uint8_error": 1,
+    "clean_fid": 18.171994575296253,
+    "sha256": "a9235d6f9031a4d571db1eeda44cf5fd8f1feaf5b928a04272463d703494fe1a"
+  },
+  "field_fp64_dopri5": {
+    "channels_changed": 514,
+    "images_changed": 466,
+    "max_uint8_error": 1,
+    "clean_fid": 22.66050803739887,
+    "sha256": "0579ae825ebeb4b4d2d7cb7be625110eb836b732336a08396f786e0dad6b98fc"
+  },
+  "field_fp64_dopri5_strict": {
+    "channels_changed": 513,
+    "images_changed": 462,
+    "max_uint8_error": 1,
+    "clean_fid": 22.660294216969078,
+    "sha256": "2736414ba37a7a0ea123bd122648093fd23d40f633db014b28db540817420ae8"
+  }
+}

@@ -1,0 +1,6 @@
+experiment: EXT
+model: kod
+kod_root: external/OrientationDiffusion
+output_root: cdgauge_v5/runs_external
+seed: 20261026
+device: auto

@@ -1,0 +1,22 @@
+experiment: EXT
+model: akorn
+akorn_root: external/akorn
+checkpoint: external/akorn/runs/tetrominoes_akorn_attn/ema_49.pth
+output_root: cdgauge_v5/runs_external
+seed: 20261027
+device: auto
+num_images: 4
+perturbations: 8
+perturbation_scale: 0.01
+collision_steps: 200
+arch:
+  n: 4
+  ch: 128
+  L: 1
+  T: 8
+  psize: 4
+  imsize: 32
+  gamma: 1.0
+  J: attn
+  c_norm: none
+  gta: true

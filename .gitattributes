@@ -1,0 +1,10 @@
+*.bst -text
+*.sty -text
+*.f32 binary
+*.u64 binary
+*.f64 binary
+*.npy binary
+*.npz binary
+*.pdf binary
+*.pth binary
+*.pt binary

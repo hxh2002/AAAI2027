@@ -1,0 +1,4 @@
+n1024 fixed holdout. First certified hit counts, steps 1,...,10: [984, 2958, 2799, 1781, 876, 384, 123, 53, 20, 12]
+hit / total 9990 10000 misses including any uncertified 10
+Exact binomial lower endpoint on 1/100000 grid, 99% one-sided: 99798 / 100000
+Ideal Haar inputs, conditional on uniform independent cell indices. Not a sampler seed claim.

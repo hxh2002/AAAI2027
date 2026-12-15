@@ -1,0 +1,25 @@
+{
+  "audited_object": "conditional T-step Kuramoto map Phi_c: x_0 -> x_T of the first KLayer, with frozen x_0 and a fixed patch-embedding condition c",
+  "checkpoint_sha256": "5f3dcc088b7782e135404bf91452b00e1760dee83b7ae56034b8b4042e72560f",
+  "claim_boundary": "no author-released weights exist, so this audits our reproduction of the official training command, not the paper's checkpoints; the tangent gains and the collapse search are local numerical observations, not certificates, and a failed collision search is not a proof of injectivity",
+  "collapse_min_ratio": 0.002474560608892656,
+  "deterministic_given_x0_and_c": true,
+  "evidence_level": "descriptive float arithmetic on a self-trained checkpoint",
+  "identity_lift_applicable": false,
+  "model": "akorn",
+  "provenance": "self_trained_reproduction_not_official_release",
+  "radial_null_direction": {
+    "max_response": 3.1822210151040035e-11,
+    "scope": "directional derivative of Phi_c along x_0 itself; the map is exactly insensitive to it"
+  },
+  "sphere_invariant": {
+    "holding": true,
+    "max_deviation": 3.3306690738754696e-16
+  },
+  "status": "completed",
+  "tangent_gain": {
+    "max": 5.82139472270148,
+    "median_of_medians": 4.229705584278914,
+    "min": 3.2677409429999926
+  }
+}

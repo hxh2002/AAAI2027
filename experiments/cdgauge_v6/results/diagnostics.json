@@ -1,0 +1,110 @@
+[
+  {
+    "seed": 20261025,
+    "left": "factory_euler10",
+    "right": "field_fp64_dopri5",
+    "lift_rms": 1.3841690100733353,
+    "wrapped_rms": 0.7690114909046416,
+    "mae": 32.490380208333335,
+    "same": 0
+  },
+  {
+    "seed": 20261025,
+    "left": "field_fp64_euler10",
+    "right": "field_fp64_dopri5",
+    "lift_rms": 1.3841690068100472,
+    "wrapped_rms": 0.7690115351376025,
+    "mae": 32.49037955729167,
+    "same": 0
+  },
+  {
+    "seed": 20261025,
+    "left": "field_fp64_dopri5",
+    "right": "field_fp64_dopri5_strict",
+    "lift_rms": 2.2974460703273568e-07,
+    "wrapped_rms": 2.2974460703273568e-07,
+    "mae": 2.5065104166666667e-05,
+    "same": 926
+  },
+  {
+    "seed": 20261025,
+    "left": "factory_euler10",
+    "right": "field_fp64_euler10",
+    "lift_rms": 7.0945693949531335e-06,
+    "wrapped_rms": 7.0945693949531335e-06,
+    "mae": 0.0002578125,
+    "same": 519
+  },
+  {
+    "seed": 20261026,
+    "left": "factory_euler10",
+    "right": "field_fp64_dopri5",
+    "lift_rms": 1.3880515972693295,
+    "wrapped_rms": 0.772008533950702,
+    "mae": 32.804920572916664,
+    "same": 0
+  },
+  {
+    "seed": 20261026,
+    "left": "field_fp64_euler10",
+    "right": "field_fp64_dopri5",
+    "lift_rms": 1.3880516527487947,
+    "wrapped_rms": 0.7720085389440938,
+    "mae": 32.804938802083335,
+    "same": 0
+  },
+  {
+    "seed": 20261026,
+    "left": "field_fp64_dopri5",
+    "right": "field_fp64_dopri5_strict",
+    "lift_rms": 1.9806146832851917e-08,
+    "wrapped_rms": 1.9806146832851917e-08,
+    "mae": 2.4088541666666667e-05,
+    "same": 930
+  },
+  {
+    "seed": 20261026,
+    "left": "factory_euler10",
+    "right": "field_fp64_euler10",
+    "lift_rms": 8.430287424852725e-06,
+    "wrapped_rms": 8.430287424852725e-06,
+    "mae": 0.0002630208333333333,
+    "same": 525
+  },
+  {
+    "seed": 20261027,
+    "left": "factory_euler10",
+    "right": "field_fp64_dopri5",
+    "lift_rms": 1.3822213597845845,
+    "wrapped_rms": 0.7693070822274563,
+    "mae": 32.3238212890625,
+    "same": 0
+  },
+  {
+    "seed": 20261027,
+    "left": "field_fp64_euler10",
+    "right": "field_fp64_dopri5",
+    "lift_rms": 1.3822213506448722,
+    "wrapped_rms": 0.7693071242806245,
+    "mae": 32.32382421875,
+    "same": 0
+  },
+  {
+    "seed": 20261027,
+    "left": "field_fp64_dopri5",
+    "right": "field_fp64_dopri5_strict",
+    "lift_rms": 1.5887496871474514e-08,
+    "wrapped_rms": 1.5887496871474514e-08,
+    "mae": 2.44140625e-05,
+    "same": 926
+  },
+  {
+    "seed": 20261027,
+    "left": "factory_euler10",
+    "right": "field_fp64_euler10",
+    "lift_rms": 8.900239313321087e-06,
+    "wrapped_rms": 8.900239313321087e-06,
+    "mae": 0.00024576822916666665,
+    "same": 551
+  }
+]

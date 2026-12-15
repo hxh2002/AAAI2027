@@ -1,0 +1,61 @@
+{
+  "checkpoint_sha256": "5c309ae07fa94b93155b22f9bf1acca5db17837904e3467bbec07197df53ea29",
+  "claim_boundary": "the released sampler is stochastic; this audits a frozen-noise conditional lift; coarsen>1 is an intervention, not the released configuration; no interval certificate is claimed",
+  "evidence_level": "descriptive float arithmetic on a self-trained checkpoint",
+  "model": "kod_sampler",
+  "provenance": "self_trained_reproduction_not_official_release",
+  "status": "completed",
+  "tasks": [
+    {
+      "coarsen": 1,
+      "max_logabsdet_step": -92.10144139505563,
+      "min_logabsdet_step": -2116.2382036738973,
+      "negative_steps": 2,
+      "order_parameter_min": 0.41814244469954803,
+      "released_configuration": true,
+      "states": 2,
+      "states_with_negative_step": 1,
+      "steps_per_state": 99,
+      "task": "coarsen_01",
+      "terminal_sign": [
+        1,
+        1
+      ],
+      "wall_time_seconds": 1924.6198692321777
+    },
+    {
+      "coarsen": 10,
+      "max_logabsdet_step": -1297.8305691290018,
+      "min_logabsdet_step": -3057.60752065395,
+      "negative_steps": 3,
+      "order_parameter_min": 0.013339573408407019,
+      "released_configuration": false,
+      "states": 2,
+      "states_with_negative_step": 2,
+      "steps_per_state": 10,
+      "task": "coarsen_10",
+      "terminal_sign": [
+        -1,
+        1
+      ],
+      "wall_time_seconds": 182.96080994606018
+    },
+    {
+      "coarsen": 25,
+      "max_logabsdet_step": -969.6409375863532,
+      "min_logabsdet_step": -3566.9460259145267,
+      "negative_steps": 4,
+      "order_parameter_min": 0.062363255731132,
+      "released_configuration": false,
+      "states": 2,
+      "states_with_negative_step": 2,
+      "steps_per_state": 4,
+      "task": "coarsen_25",
+      "terminal_sign": [
+        -1,
+        -1
+      ],
+      "wall_time_seconds": 73.32889318466187
+    }
+  ]
+}
